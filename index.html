@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生选课系统</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面主体样式 */
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        /* 头部导航栏 */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            font-size: 1rem;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 2rem;
+        }
+
+        /* 课程列表区域 */
+        .course-list {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        /* 课程卡片样式 */
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .course-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .course-card h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card p {
+            color: #666;
+            margin: 0.3rem 0;
+            font-size: 0.95rem;
+        }
+
+        .course-card .teacher {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .select-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+
+        .select-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .select-btn.disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* 已选课程区域 */
+        .selected-courses {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .selected-list {
+            margin-top: 1rem;
+        }
+
+        .selected-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .remove-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .empty-tip {
+            color: #999;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .course-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <h1>📚 学生选课系统</h1>
+        <div class="user-info">
+            欢迎，张三同学 | 20240001
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 可选课程列表 -->
+        <div class="course-list">
+            <h2 class="section-title">可选课程</h2>
+            <div class="course-cards">
+                <!-- 课程1 -->
+                <div class="course-card" data-id="1">
+                    <h3>Python程序设计</h3>
+                    <p>学分：3</p>
+                    <p>课时：48</p>
+                    <p class="teacher">授课老师：李教授</p>
+                    <button class="select-btn">选择课程</button>
+                </div>
+                <!-- 课程2 -->
+                <div class="course-card" data-id="2">
+                    <h3>Web前端开发</h3>
+                    <p>学分：2</p>
+                    <p>课时：32</p>
+                    <p class="teacher">授课老师：王老师</p>
+                    <button class="select-btn">选择课程</button>
+                </div>
+                <!-- 课程3 -->
+                <div class="course-card" data-id="3">
+                    <h3>数据结构与算法</h3>
+                    <p>学分：4</p>
+                    <p>课时：64</p>
+                    <p class="teacher">授课老师：张教授</p>
+                    <button class="select-btn">选择课程</button>
+                </div>
+                <!-- 课程4 -->
+                <div class="course-card" data-id="4">
+                    <h3>人工智能基础</h3>
+                    <p>学分：3</p>
+                    <p>课时：40</p>
+                    <p class="teacher">授课老师：刘博士</p>
+                    <button class="select-btn">选择课程</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 已选课程区域 -->
+        <div class="selected-courses">
+            <h2 class="section-title">已选课程</h2>
+            <div class="selected-list" id="selectedList">
+                <div class="empty-tip">暂无已选课程</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const selectButtons = document.querySelectorAll('.select-btn');
+        const selectedList = document.getElementById('selectedList');
+        
+        // 存储已选课程的ID，避免重复选择
+        let selectedCourseIds = [];
+
+        // 选择课程按钮点击事件
+        selectButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 获取课程卡片和课程信息
+                const courseCard = this.parentElement;
+                const courseId = courseCard.dataset.id;
+                const courseName = courseCard.querySelector('h3').textContent;
+                
+                // 检查是否已选
+                if (selectedCourseIds.includes(courseId)) {
+                    alert('该课程已选择，请勿重复选择！');
+                    return;
+                }
+
+                // 添加到已选列表
+                selectedCourseIds.push(courseId);
+                
+                // 更新按钮状态
+                this.textContent = '已选择';
+                this.classList.add('disabled');
+                this.disabled = true;
+
+                // 更新已选课程列表
+                renderSelectedList();
+            });
+        });
+
+        // 渲染已选课程列表
+        function renderSelectedList() {
+            // 如果没有已选课程，显示提示
+            if (selectedCourseIds.length === 0) {
+                selectedList.innerHTML = '<div class="empty-tip">暂无已选课程</div>';
+                return;
+            }
+
+            // 清空列表，重新渲染
+            selectedList.innerHTML = '';
+            
+            // 遍历已选课程ID，生成列表项
+            selectedCourseIds.forEach(id => {
+                const courseCard = document.querySelector(`.course-card[data-id="${id}"]`);
+                const courseName = courseCard.querySelector('h3').textContent;
+                
+                const item = document.createElement('div');
+                item.className = 'selected-item';
+                item.innerHTML = `
+                    <span>${courseName}</span>
+                    <button class="remove-btn" data-id="${id}">移除</button>
+                `;
+                selectedList.appendChild(item);
+            });
+
+            // 绑定移除按钮事件
+            bindRemoveEvents();
+        }
+
+        // 绑定移除课程事件
+        function bindRemoveEvents() {
+            const removeButtons = document.querySelectorAll('.remove-btn');
+            removeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = this.dataset.id;
+                    
+                    // 从已选列表中移除
+                    selectedCourseIds = selectedCourseIds.filter(id => id !== courseId);
+                    
+                    // 恢复课程卡片的按钮状态
+                    const courseCard = document.querySelector(`.course-card[data-id="${courseId}"]`);
+                    const selectBtn = courseCard.querySelector('.select-btn');
+                    selectBtn.textContent = '选择课程';
+                    selectBtn.classList.remove('disabled');
+                    selectBtn.disabled = false;
+
+                    // 重新渲染已选列表
+                    renderSelectedList();
+                });
+            });
+        }
+    </script>
+</body>
+</html>
